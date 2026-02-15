@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package hello;
+option go_package = "./pb";
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string greeting = 1;
+}
+
+service Greeter {
+  rpc SayHello(HelloRequest) returns (HelloResponse);
+}
